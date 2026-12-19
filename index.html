@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Geography of Language in NYC</title>
+<meta name="description" content="A side-by-side map of storefront signs and community facilities in two Brooklyn census tracts: Sunset Park and Remsen Village.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="title">
+    <h1>The Geography of Language in NYC</h1>
+    <p>Two Brooklyn census tracts. One where nearly everyone speaks a language other than English at home, one where almost no one does. What do their storefronts look like?</p>
+  </div>
+  <button id="aboutBtn" class="btn">About the project</button>
+</header>
+
+<nav class="controls" aria-label="Map layers">
+  <div class="group" id="signLegend">
+    <span class="label">Storefront signs</span>
+    <!-- chips injected by app.js -->
+  </div>
+  <div class="group">
+    <label class="toggle"><input type="checkbox" id="tFac" checked><span class="sw sq"></span>Facilities</label>
+    <label class="toggle"><input type="checkbox" id="tOsm"><span class="sw dia"></span>OSM businesses</label>
+  </div>
+</nav>
+
+<main class="panes">
+  <section class="pane">
+    <div id="map-SP" class="map"></div>
+    <aside class="card" id="card-SP"></aside>
+  </section>
+  <section class="pane">
+    <div id="map-RV" class="map"></div>
+    <aside class="card" id="card-RV"></aside>
+  </section>
+</main>
+
+<section class="short" id="short">
+  <!-- ========== EDIT ME: the short story. Change any text between the tags. ========== -->
+  <h2>The short version</h2>
+  <dl>
+    <dt>The question</dt>
+    <dd>Does the mix of businesses and community facilities look different in a neighborhood where most people speak a language other than English at home?</dd>
+
+    <dt>Two places</dt>
+    <dd>Two Brooklyn census tracts of similar size. In <b>Sunset Park</b>, 96% of residents speak a language other than English at home, mostly Spanish and Asian and Pacific Island languages. In <b>Remsen Village</b>, it&rsquo;s 6%.</dd>
+
+    <dt>Why these two</dt>
+    <dd>I defined &ldquo;similar&rdquo; by size, population, proximity and land use. Sunset Park is one of the tracts with the highest share of non-English speakers at home, with a solid population. Remsen Village was the closest match I could find among the lowest-share tracts in Brooklyn and Queens, since the others had very small populations or were entirely industrial. It is a fair match on size (about 37 and 38 acres) and borough, but it has fewer residents and is more industrial, so it is an imperfect baseline.</dd>
+
+    <dt>What I found</dt>
+    <dd>In Sunset Park I documented 70 storefront signs, and 63 of the 69 with text carry non-English script. Groceries, personal care and restaurants lead, and the facilities are mostly health care, youth programs and day care. In Remsen Village, 1 of 24 signs does. Auto businesses lead, and the facilities lean toward sanitation and transportation. Even the English-only signs there carry culture, such as Caribbean flags.</dd>
+
+    <dt>Keep in mind</dt>
+    <dd>This is exploratory, not causal. The signs are a hand-picked sample from Street View, and many shops are missing from OpenStreetMap and the facilities database, which is why I surveyed by hand.</dd>
+  </dl>
+  <!-- ========== END EDIT ========== -->
+</section>
+
+<section class="story" id="story">
+  <h2>What the signs say</h2>
+  <p class="lede">Each dot is one storefront sign photographed in Google Street View. It&rsquo;s a hand-picked sample, so read these as examples and counts, not as shares of all businesses.</p>
+
+  <div class="block">
+    <h3>Every sign, one dot</h3>
+    <div class="dotwrap">
+      <div id="dots"></div>
+      <aside id="detail" class="detail"><p class="hint">Click any dot to see the sign.</p></aside>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Kinds of businesses documented</h3>
+    <div id="cats"></div>
+  </div>
+
+  <div class="block">
+    <h3>Sign gallery</h3>
+    <p class="gnote">Grouped by business type. The outline color is the language on the sign. Click a photo to enlarge it.</p>
+    <div class="keyline" id="gkey"></div>
+    <div class="gfilter" id="gfilter"></div>
+    <div id="gallery"></div>
+  </div>
+
+  <div class="block">
+    <h3>Field notes</h3>
+    <div id="notes" class="notes"></div>
+  </div>
+</section>
+
+<dialog id="lightbox"><form method="dialog"><button class="close" aria-label="Close">&times;</button></form><div id="lbBody"></div></dialog>
+
+<dialog id="about">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h2>About the project</h2>
+  <p class="byline">David Marvin &middot; Urban Data &amp; Informatics</p>
+
+  <h3>Why this map</h3>
+  <p>Almost half of the world&rsquo;s roughly 7,000 languages are endangered. New York is home to about 800 of them, and the <a href="https://www.elalliance.org/" target="_blank" rel="noopener">Endangered Language Alliance</a> has documented hundreds. I wanted to know how language communities sustain themselves in the city, and whether that shows up on the street.</p>
+
+  <h3>The question</h3>
+  <p>How does the mix of businesses and cultural facilities in a neighborhood with a high concentration of non-English speakers compare with a similar neighborhood with a lower concentration?</p>
+
+  <h3>How I looked</h3>
+  <ul>
+    <li><b>Language:</b> ACS 2020&ndash;2024 five-year estimates (S1601), language spoken at home, by census tract. I use the ACS language groups as they are and don&rsquo;t guess which specific language a group refers to.</li>
+    <li><b>Study areas:</b> Chosen for similar size (37 and 38 acres), proximity (same borough) and land use, with Sunset Park a high-concentration tract of solid population. Remsen Village is the closest low-concentration match I found, but it is more industrial and has fewer residents.</li>
+    <li><b>Facilities:</b> NYC Planning Facilities Database.</li>
+    <li><b>Businesses:</b> OpenStreetMap, for grocers, bakeries, restaurants and similar.</li>
+    <li><b>Signs:</b> I browsed both tracts in Google Street View and documented businesses that are currently operating, noting the business type and the language or script on the sign. This is a hand-picked sample, not a count of every storefront, and I leaned toward signs showing other languages. Treat the photos as examples that add color, not as proof.</li>
+  </ul>
+
+  <h3>Read with care</h3>
+  <p>This is exploratory and descriptive, not causal. Sign counts reflect what I documented, so they can&rsquo;t be compared as shares between the two tracts. Street View imagery varies in age (the latest in some spots is 2022), and where trucks or scaffolding blocked a sign I used older images. Closed businesses are not documented. Many signs and shops here appear in neither OpenStreetMap nor the facilities database, which is why I surveyed by hand. It shows what differs between two places, not why. Language on a sign is not the same as language spoken by the owner or customers. OpenStreetMap is crowdsourced and uneven, the Facilities Database leaves out independent community spaces, and two tracts cannot stand in for the whole city.</p>
+
+  <p class="fine">Map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>.</p>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
