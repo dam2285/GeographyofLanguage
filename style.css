@@ -35,6 +35,7 @@ h1,h2,h3,h4{font-family:var(--sans)}
 .sw{display:inline-block;width:11px;height:11px;background:#9fb3cc;border-radius:2px}
 .sw.dia{transform:rotate(45deg) scale(.85);background:#d9b36a}
 .hint-line{margin-left:auto;font-size:12.5px;color:var(--muted)}
+[hidden]{display:none!important}
 .keywarn{font-size:12.5px;color:#ff9b8a;font-weight:600}
 
 /* panes: extra space between and around so the page can be scrolled */
