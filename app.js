@@ -141,7 +141,7 @@
   // Leave room for the info card (left on desktop, top on phones) when framing a tract.
   function fit(m) {
     const wide = window.innerWidth > 820;
-    m.map.fitBounds(m.bounds, { paddingTopLeft: wide ? [300, 20] : [20, 270], paddingBottomRight: [20, 20] });
+    m.map.fitBounds(m.bounds, { paddingTopLeft: wide ? [250, 20] : [20, 150], paddingBottomRight: [20, 20] });
   }
 
   function makeMap(code, tractFeature) {
@@ -234,16 +234,20 @@
 
     document.getElementById('card-' + code).innerHTML = `
       <h2>${AREAS[code].name}</h2>
-      <div class="sub">${conc} concentration · Census tract ${tractNo} · ${fmt(total)} residents age 5+</div>
+      <div class="sub">${conc} concentration · Census tract ${tractNo}</div>
       <div class="big">${pct(P.Pct_Speak_Other_Than_English)}<small>speak a language other than English at home</small></div>
-      <div class="bar">${bar}</div>
-      <div class="bar-key">${key}</div>
-      <dl class="stats">
-        <dt>${nonEn}</dt><dd>documented signs with non-English script (of ${coded.length} with text)</dd>
-        <dt>${signs.length}</dt><dd>signs documented in Street View</dd>
-        <dt>${top ? top[1] : 0}</dt><dd>${top ? esc(top[0]) + ', the most documented type' : 'no signs'}</dd>
-        <dt>${facs.length}</dt><dd>facilities in NYC Planning database</dd>
-      </dl>`;
+      <details class="more">
+        <summary><span class="when-closed">More stats</span><span class="when-open">Fewer stats</span></summary>
+        <div class="bar">${bar}</div>
+        <div class="bar-key">${key}</div>
+        <dl class="stats">
+          <dt>${fmt(total)}</dt><dd>residents age 5+</dd>
+          <dt>${nonEn}</dt><dd>documented signs with non-English script (of ${coded.length} with text)</dd>
+          <dt>${signs.length}</dt><dd>signs documented in Street View</dd>
+          <dt>${top ? top[1] : 0}</dt><dd>${top ? esc(top[0]) + ', the most documented type' : 'no signs'}</dd>
+          <dt>${facs.length}</dt><dd>facilities in NYC Planning database</dd>
+        </dl>
+      </details>`;
   }
 
   // ---------- controls ----------
